@@ -42,9 +42,9 @@ describe('complete Gujarati workflow demonstrations', () => {
     })
   }
 
-  it('refund review and verification precede confirmation, completion and the accounting record', () => {
+  it('the refund demo shows the PhonePe message, then the steps in PhonePe, then what stays in the list', () => {
     const stages = refund.steps.map(step => step.demo)
-    const order = ['refund-order', 'refund-owed', 'refund-review', 'refund-verify', 'refund-confirm', 'refund-pending', 'refund-completed', 'refund-ledger']
+    const order = ['refund-order', 'refund-owed', 'refund-review', 'refund-phonepe', 'refund-after', 'refund-ledger']
     for (let i = 1; i < order.length; i++) assert.ok(stages.indexOf(order[i - 1]!) < stages.indexOf(order[i]!))
     assert.equal(REFUND_EXAMPLE.paidPaise - REFUND_EXAMPLE.refundPaise, 0)
   })

@@ -14,9 +14,7 @@ export type RefundReview = {
   reviewToken: string | null; expiresAt: string
 }
 const pathOf = (source: RefundSource) => `/admin/refunds/${source.kind}/${encodeURIComponent(source.id)}`
+/** Read-only on purpose: refunds are made by hand in PhonePe, so the admin has no call that sends or checks one there. */
 export const refundAdminApi = {
   review: (source: RefundSource) => apiRequest<RefundReview>(`${pathOf(source)}/review`, { method: 'POST' }),
-  confirm: (source: RefundSource, body: { reviewToken: string; password: string; acknowledged: true }) =>
-    apiRequest<{ batch: RefundBatch }>(`${pathOf(source)}/confirm`, { method: 'POST', body }),
-  check: (source: RefundSource) => apiRequest<{ batch: RefundBatch }>(`${pathOf(source)}/check`, { method: 'POST' }),
 }

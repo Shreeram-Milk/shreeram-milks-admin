@@ -10,7 +10,7 @@ import { describeApiError } from '@/lib/api-errors'
 import { formatINR, parseRupeesToPaise } from '@/lib/money'
 import { walletAdminApi, type WalletTotals } from './api'
 import { t } from './messages'
-import { SecureRefundDialog } from '../refund-admin/RefundDialog'
+import { ManualRefundDialog } from '../refund-admin/RefundDialog'
 
 /** The money story as one line of sums, ending in what is in the wallet now. Rows that are zero (and not essential) are left out. */
 export function MoneyStory({ totals, compact = false }: { totals: WalletTotals; compact?: boolean }) {
@@ -31,10 +31,10 @@ export function MoneyStory({ totals, compact = false }: { totals: WalletTotals; 
   </ol>
 }
 
-/** Refunds are reviewed and password-verified here, then sent through the backend. */
+/** Shows how to refund by hand in PhonePe; a request can also be cancelled, which puts the money back in the wallet. */
 export function RefundDialog({ refundId, onClose, onDone }: { refundId: string; onClose: () => void; onDone: () => void }) {
   const [cancelling, setCancelling] = useState(false)
-  if (!cancelling) return <SecureRefundDialog source={{ kind: 'wallet', id: refundId }} onClose={onClose} onDone={onDone} onCancelRequest={() => setCancelling(true)} />
+  if (!cancelling) return <ManualRefundDialog source={{ kind: 'wallet', id: refundId }} onClose={onClose} onCancelRequest={() => setCancelling(true)} />
   return <CancelRefundDialog refundId={refundId} onClose={() => setCancelling(false)} onDone={onDone} />
 }
 

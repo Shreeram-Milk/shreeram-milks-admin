@@ -13,7 +13,7 @@ import { customerRecordApi, type CustomerRecord } from '../customers/api'
 import { adjustmentAdminApi, TYPE_LABELS, type Adjustment } from './api'
 import { tc } from '@/lib/i18n/common'
 import { t } from './messages'
-import { SecureRefundDialog } from '../refund-admin/RefundDialog'
+import { ManualRefundDialog } from '../refund-admin/RefundDialog'
 
 const SEARCH_DELAY_MS = 250
 
@@ -82,7 +82,7 @@ export function NewAdjustmentDialog({ onClose, onDone }: { onClose: () => void; 
 }
 
 export function ApplyDialog({ adjustment, onClose, onDone }: { adjustment: Adjustment; onClose: () => void; onDone: () => void }) {
-  if (adjustment.type === 'refund_pending') return <SecureRefundDialog source={{ kind: 'adjustment', id: adjustment.id }} onClose={onClose} onDone={onDone} />
+  if (adjustment.type === 'refund_pending') return <ManualRefundDialog source={{ kind: 'adjustment', id: adjustment.id }} onClose={onClose} />
   return <ApplyNonRefundDialog adjustment={adjustment} onClose={onClose} onDone={onDone} />
 }
 

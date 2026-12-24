@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { CheckCircle2, GraduationCap, Gift, LockKeyhole } from 'lucide-react'
+import { GraduationCap, Gift, LockKeyhole } from 'lucide-react'
 import { formatINR } from '@/lib/money'
 import { REFUND_EXAMPLE as refund, SCRATCH_EXAMPLE as scratch, type DemoStage } from './model'
 import s from './WorkflowDemo.module.css'
@@ -39,19 +39,14 @@ function RefundScene({ stage }: { stage: DemoStage }) {
     <Card title="બાકી રિફંડ" target="refund-owed"><Row label="ગ્રાહક">{refund.customer}</Row><Row label="ઓર્ડર">{refund.order} · રદ થયો</Row><Row label="પાછા આપવાના">{formatINR(refund.refundPaise)}</Row><Row label="સ્થિતિ"><span className={`${s.badge} ${s.waiting}`}>કરવાનું બાકી</span></Row><div className={s.actions}><Action target="refund-open-review">રિફંડ તપાસો</Action></div></Card>
   </>
   if (stage === 'refund-ledger') return <>
-    <Heading crumb="પૈસા → ઓનલાઇન ચુકવણી">રિફંડની નોંધ અને હિસાબ</Heading>
-    <Card title="મૂળ પેમેન્ટનો હિસાબ" target="refund-ledger"><Row label="મળેલા પૈસા">{formatINR(refund.paidPaise)}</Row><Row label="રિફંડ પૂર્ણ">{formatINR(refund.refundPaise)}</Row><Row label="હજી રિફંડ કરવાના">{formatINR(0)}</Row><Row label="PhonePe રિફંડ નંબર">{refund.reference}</Row><Row label="કોણે મંજૂરી આપી">એડમિન · તારીખ અને સમય નોંધાય છે</Row><Row label="કામની સ્થિતિ"><span className={s.badge}>પૂર્ણ</span></Row></Card>
-    <p className={s.hint}>આ ઉદાહરણમાં આખી રકમ પાછી આપી છે. થોડા પૈસા પાછા આપ્યા હોય તો પેમેન્ટમાં આંશિક રિફંડ દેખાય.</p>
+    <Heading crumb="પૈસા → ઓનલાઇન ચુકવણી">મૂળ પેમેન્ટ અહીંથી પણ મળે</Heading>
+    <Card title="મૂળ પેમેન્ટ" target="refund-ledger"><Row label="ગ્રાહક">{refund.customer}</Row><Row label="મળેલા પૈસા">{formatINR(refund.paidPaise)}</Row><Row label="PhonePe પેમેન્ટ નંબર">{refund.payment}</Row></Card>
   </>
-  const verify = stage === 'refund-verify' || stage === 'refund-confirm'
-  const result = stage === 'refund-pending' || stage === 'refund-completed'
-  const completed = stage === 'refund-completed'
   return <>
-    <Heading crumb="પૈસા → ગ્રાહકોને આપવાના → રિફંડ">{result ? completed ? 'PhonePe એ રિફંડ પૂર્ણ કર્યાની ખાતરી કરી' : 'રિફંડની પ્રક્રિયા ચાલુ છે' : verify ? 'પગલું ૨ · ખાતરી કરીને મોકલો' : 'પગલું ૧ · રિફંડ તપાસો'}</Heading>
-    <Card target="refund-review"><Row label="ગ્રાહક">{refund.customer}</Row><Row label="રિફંડની રકમ"><span className={s.amount}>{formatINR(refund.refundPaise)}</span></Row><Row label="મૂળ પેમેન્ટ">{refund.payment}</Row><p>પૈસા મૂળ ચુકવણીની રીતમાં જ પાછા જશે.</p></Card>
-    {verify && <Card title="તમારી ખાતરી જરૂરી છે" target="refund-verification"><Field label="તમારો એડમિન પાસવર્ડ" value="••••••••" hint="આ ફક્ત ઉદાહરણ છે. અહીં સાચો પાસવર્ડ લખાતો નથી." target="refund-password" /><Tick target="refund-acknowledge" label="મેં ગ્રાહક અને રકમ તપાસ્યાં છે. આથી સાચા પૈસા મોકલાશે તે સમજું છું." checked={stage === 'refund-confirm'} /></Card>}
-    {!result && <div className={s.actions}>{verify ? <Action danger target="refund-confirm">ખાતરી કરી {formatINR(refund.refundPaise)} રિફંડ કરો</Action> : <Action target="refund-continue">ખાતરીના પગલાં પર જાઓ</Action>}</div>}
-    {result && <Card target="refund-result"><div className={completed ? s.success : s.hint}>{completed && <CheckCircle2 size={22} />}<span>{completed ? 'રિફંડ પૂર્ણ થયું. ગ્રાહકને જાણ થાય છે. બેંકમાં દેખાવાનો સમય અલગ હોઈ શકે.' : 'ખાતરીની રાહ છે. ફરી રિફંડ મોકલશો નહીં. સર્વર જાતે ફરી સ્થિતિ તપાસશે.'}</span></div><Row label="સ્થિતિ"><span className={`${s.badge}${completed ? '' : ` ${s.waiting}`}`}>{completed ? 'પૂર્ણ' : 'પ્રક્રિયા ચાલુ'}</span></Row><Row label="રિફંડ નંબર">{completed ? refund.reference : 'ખાતરી મળવાની બાકી'}</Row><div className={s.actions}><Action target="refund-check" outline>સ્થિતિ તપાસો</Action></div></Card>}
+    <Heading crumb="પૈસા → ગ્રાહકોને આપવાના → રિફંડ">આ રિફંડ PhonePe માંથી કરો</Heading>
+    <Card target="refund-review"><div className={s.hint}>આ એડમિનમાંથી રિફંડ મોકલી શકાતું નથી. PhonePe Business ડેશબોર્ડમાં જઈને જાતે રિફંડ કરો.</div><Row label="ગ્રાહક">{refund.customer}</Row><Row label="રિફંડની રકમ"><span className={s.amount}>{formatINR(refund.refundPaise)}</span></Row><Row label="PhonePe પેમેન્ટ નંબર">{refund.payment}</Row></Card>
+    {stage !== 'refund-review' && <Card title="PhonePe માં શું કરવું" target="refund-phonepe"><Row label="પગલું ૧">PhonePe Business ખોલીને લૉગિન કરો</Row><Row label="પગલું ૨">પેમેન્ટ નંબર શોધો</Row><Row label="પગલું ૩">પહેલાં રિફંડ થયું નથી એ તપાસીને {formatINR(refund.refundPaise)} રિફંડ કરો</Row><Row label="પગલું ૪">રિફંડ નંબર લખી રાખો</Row></Card>}
+    {stage === 'refund-after' && <Card title="રિફંડ કર્યા પછી" target="refund-after"><p>આ લાઇન યાદીમાં રહેશે. બીજી વાર રિફંડ કરશો નહીં અને એને રદ પણ કરશો નહીં.</p></Card>}
   </>
 }
 

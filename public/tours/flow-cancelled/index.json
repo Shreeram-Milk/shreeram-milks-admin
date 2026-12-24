@@ -1,13 +1,11 @@
 {
-  "order": "order-b1ff81e0.mp3",
+  "order": "order-6df98b0d.mp3",
   "payment": "payment-27ad5e9f.mp3",
   "cancel": "cancel-cada18de.mp3",
   "cancel-check": "cancel-check-77231ffc.mp3",
   "owed": "owed-f6056589.mp3",
-  "review": "review-760ea1fe.mp3",
-  "password": "password-f2b16008.mp3",
-  "confirm": "confirm-81ed5c81.mp3",
-  "pending": "pending-eedd69b5.mp3",
-  "completed": "completed-c3de25ac.mp3",
-  "ledger": "ledger-1e50e315.mp3"
+  "review": "review-5cff5756.mp3",
+  "phonepe": "phonepe-0812e0cb.mp3",
+  "after": "after-d3084272.mp3",
+  "ledger": "ledger-21dda698.mp3"
 }

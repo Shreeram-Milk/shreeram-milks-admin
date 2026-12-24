@@ -6,10 +6,8 @@ export const DEMO_PAGES = {
   'refund-cancelled': '/orders',
   'refund-owed': '/prepaid-adjustments',
   'refund-review': '/prepaid-adjustments',
-  'refund-verify': '/prepaid-adjustments',
-  'refund-confirm': '/prepaid-adjustments',
-  'refund-pending': '/prepaid-adjustments',
-  'refund-completed': '/prepaid-adjustments',
+  'refund-phonepe': '/prepaid-adjustments',
+  'refund-after': '/prepaid-adjustments',
   'refund-ledger': '/online-payments',
   'scratch-settings': '/content/app-settings',
   'scratch-enable': '/content/app-settings',
@@ -33,7 +31,7 @@ export type DemoStage = keyof typeof DEMO_PAGES
 
 export const REFUND_EXAMPLE = {
   customer: 'કિરણભાઈ પટેલ', order: 'SRM-DEMO-1001', payment: 'SRM-DEMO-PAY-1001',
-  paidPaise: 12550, refundPaise: 12550, reference: 'OMR-DEMO-1001', reason: 'ગ્રાહકને ઓર્ડર હવે જોઈતો નથી',
+  paidPaise: 12550, refundPaise: 12550, reason: 'ગ્રાહકને ઓર્ડર હવે જોઈતો નથી',
 } as const
 export const SCRATCH_EXAMPLE = {
   minOrderPaise: 50000, expiryDays: 30, offerTitle: 'આવતા ઓર્ડરમાં ₹50 ની છૂટ',

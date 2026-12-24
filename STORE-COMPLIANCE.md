@@ -30,7 +30,7 @@ Admin training examples (23 Nov 2026): the refund and scratch-card workflows use
 | Google Play payments policy | Play Billing is only for digital goods. Physical goods use any gateway. | ✅ by design |
 | Apple 3.1.2 | Applies only to digital subscriptions. **Our "subscriptions" are delivery plans for physical goods**, not digital features. Never describe them as app features or unlocks. | ✅ by wording rule |
 | Apple 4.9 (recurring charges, if Apple Pay is used) | Show amount, what is provided, how often, and **how to cancel** before the customer pays. Our pause/cancel flow must be clear. | 🟡 |
-| Money safety | Server-calculated payments, provider status verification, authenticated webhooks and duplicate protection are implemented. Admin refunds require review, password verification and explicit acknowledgement; durable reservations, status reconciliation and audit records protect retries. The owner reports migration 0043 committed and production credentials accepted (23 Nov 2026). Deployment and a live payment/refund check remain required. | 🟡 code tested; production verification pending |
+| Money safety | Server-calculated payments, provider status verification, authenticated webhooks and duplicate protection are implemented. Refunds cannot be started from the admin (24 Dec 2026: PhonePe answers 401 AUTHORIZATION_FAILED); staff refund by hand in PhonePe Business. Durable reservations and audit records remain for earlier attempts. The owner reports migration 0043 committed and production credentials accepted (23 Nov 2026). Deployment and a live payment/refund check remain required. | 🟡 code tested; production verification pending |
 
 ## C. Privacy and data
 
